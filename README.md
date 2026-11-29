@@ -50,3 +50,28 @@ A real-time multiplayer quiz platform where a host runs timed quizzes and player
 - correctOption: string
 - timeLimitSeconds: number
 Note: correctOption is never sent to players until the timer end
+
+### GameSession
+- roomCode: string
+- quizId: string
+- hostId: string
+- status: string (waiting, inProgress, finished)
+- mode: string ("classic")
+- currentQuestionIndex: number
+- players: list of players
+
+### Player (inside GameSession.players)
+- nickname: string
+- score: number
+- isConnected: boolean
+- answers: list of answers
+
+### Answer (inside Player.answers)
+- questionIndex: number
+- chosenOption: string
+- timeTakenMs: number
+- pointsEarned: number
+
+### Design decisions
+- Players are stored inside GameSession because they have no accounts and only exist for the length of one game.
+- The server rejects a second answer because it checks the player's answers list for an existing entry with the same questionIndex before saving a new one.
