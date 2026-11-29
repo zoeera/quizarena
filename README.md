@@ -30,3 +30,23 @@ A real-time multiplayer quiz platform where a host runs timed quizzes and player
 - Answer timing is measured by the server, not the player's device.
 - The server rejects any attempt to delete or edit a quiz that the logged-in host does not own.
 - The correct answer is not sent to players until the question's timer ends.
+
+## Schemas
+### User (host)
+- name: string
+- email: string, unique
+- passwordHash: string
+- createdAt: date
+
+### Quiz
+- title: string
+- ownerId: string 
+- createdAt: date
+- questions: list of questions
+
+### Question
+- text: string
+- options: list of strings
+- correctOption: string
+- timeLimitSeconds: number
+Note: correctOption is never sent to players until the timer end
