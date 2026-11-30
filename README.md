@@ -75,3 +75,19 @@ Note: correctOption is never sent to players until the timer end
 ### Design decisions
 - Players are stored inside GameSession because they have no accounts and only exist for the length of one game.
 - The server rejects a second answer because it checks the player's answers list for an existing entry with the same questionIndex before saving a new one.
+
+## API Endpoints
+
+### Auth
+- POST /auth/register: create a host account
+- POST /auth/login: log in a host
+
+### Quizzes
+- POST /quizzes: create a quiz
+- GET /quizzes: get the list of the logged-in host's quizzes
+- PUT /quizzes/:id: edit a quiz
+- DELETE /quizzes/:id: delete a quiz
+
+### Games
+- POST /games: create a game session from a quiz and get a room code
+- GET /games/:id/results: get the results of one finished game
